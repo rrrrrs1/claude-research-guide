@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude辅助科研论文写作 - 8大场景+Prompt模板</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif; background: #f5f5f7; color: #1d1d1f; line-height: 1.8; }
+  .header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #fff; padding: 60px 20px; text-align: center; }
+  .header h1 { font-size: 2.2em; margin-bottom: 10px; }
+  .header p { font-size: 1.1em; opacity: 0.9; }
+  .container { max-width: 800px; margin: 0 auto; padding: 30px 20px; }
+  .card { background: #fff; border-radius: 16px; padding: 32px; margin-bottom: 24px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+  .card h2 { font-size: 1.4em; margin-bottom: 16px; color: #1d1d1f; display: flex; align-items: center; gap: 10px; }
+  .card h2 .emoji { font-size: 1.3em; }
+  .card h3 { font-size: 1.1em; margin: 16px 0 8px; color: #6366f1; }
+  .card p { margin-bottom: 12px; color: #424245; }
+  .card ul { padding-left: 20px; margin-bottom: 12px; }
+  .card li { margin-bottom: 6px; color: #424245; }
+  .prompt-box { position: relative; background: #1e1e2e; color: #cdd6f4; border-radius: 12px; padding: 20px; margin: 16px 0; font-family: 'SF Mono', 'Fira Code', monospace; font-size: 0.9em; line-height: 1.7; white-space: pre-wrap; word-break: break-word; }
+  .prompt-box::before { content: 'Prompt'; position: absolute; top: -10px; left: 16px; background: #6366f1; color: #fff; padding: 2px 12px; border-radius: 6px; font-size: 0.75em; font-family: -apple-system, sans-serif; }
+  .copy-btn { position: absolute; top: 8px; right: 8px; background: rgba(255,255,255,0.15); border: none; color: #cdd6f4; padding: 6px 14px; border-radius: 8px; cursor: pointer; font-size: 0.8em; transition: all 0.2s; }
+  .copy-btn:hover { background: rgba(255,255,255,0.25); }
+  .copy-btn.copied { background: #a6e3a1; color: #1e1e2e; }
+  .tip { background: #f0f0ff; border-left: 4px solid #6366f1; padding: 16px; border-radius: 0 12px 12px 0; margin: 16px 0; }
+  .tip strong { color: #6366f1; }
+  .warning { background: #fff3e0; border-left: 4px solid #ff9800; padding: 16px; border-radius: 0 12px 12px 0; margin: 16px 0; }
+  .warning strong { color: #ff9800; }
+  .divider { height: 1px; background: #e5e5ea; margin: 8px 0 16px; }
+  .footer { text-align: center; padding: 40px 20px; color: #86868b; font-size: 0.9em; }
+  .tag { display: inline-block; background: #f0f0ff; color: #6366f1; padding: 4px 12px; border-radius: 20px; font-size: 0.85em; margin: 3px; }
+  @media (max-width: 600px) { .header h1 { font-size: 1.6em; } .card { padding: 20px; } .prompt-box { font-size: 0.82em; padding: 16px; } }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>🎓 Claude辅助科研论文写作</h1>
+  <p>8大场景 + 即用Prompt模板 | 复制即用</p>
+</div>
+
+<div class="container">
+
+<!-- 场景一 -->
+<div class="card">
+  <h2><span class="emoji">📖</span> 场景一：文献综述与研究空白</h2>
+  <p>帮你快速梳理领域脉络，找到研究切入点</p>
+  <div class="prompt-box">
+    <button class="copy-btn" onclick="copyPrompt(this)">复制</button>
+我正在研究[具体领域]，请帮我：
+1. 梳理该领域近5年的研究主线和关键进展
+2. 总结目前存在的3-5个主要研究空白
+3. 基于这些空白，建议2-3个有潜力的研究方向
+请用学术语言回答，标注关键术语的英文</div>
+  <div class="tip"><strong>进阶用法：</strong>上传你已读的几篇核心文献PDF，让Claude基于实际文献做深度分析，而非泛泛而谈</div>
+</div>
+
+<!-- 场景二 -->
+<div class="card">
+  <h2><span class="emoji">🎯</span> 场景二：研究问题与假设构建</h2>
+  <p>从模糊想法到清晰可验证的假设</p>
+  <div class="prompt-box">
+    <button class="copy-btn" onclick="copyPrompt(this)">复制</button>
+我观察到[现象/初步发现]，研究对象是[具体对象]。请帮我：
+1. 将这个观察转化为一个明确的研究问题(RQ)
+2. 基于RQ提出2-3个可验证的研究假设(H1, H2...)
+3. 简述每个假设的理论依据
+4. 评估每个假设的可行性和创新性
+输出格式：RQ → 假设 → 理论支撑 → 可行性评估</div>
+</div>
+
+<!-- 场景三 -->
+<div class="card">
+  <h2><span class="emoji">🔬</span> 场景三：实验方法设计</h2>
+  <p>让方法论更严谨，减少reviewer质疑</p>
+  <div class="prompt-box">
+    <button class="copy-btn" onclick="copyPrompt(this)">复制</button>
+我计划研究[研究问题]，拟使用[方法/技术]。
+样本：[样本类型和大致规模]
+请帮我：
+1. 评估该方法的适用性和局限性
+2. 建议实验分组和对照设计
+3. 推荐合适的统计分析方法
+4. 指出可能的混杂变量及控制策略
+5. 估算所需的最小样本量(给出计算依据)</div>
+</div>
+
+<!-- 场景四 -->
+<div class="card">
+  <h2><span class="emoji">📊</span> 场景四：数据分析与结果解读</h2>
+  <p>从数据到故事，让结果会"说话"</p>
+  <div class="prompt-box">
+    <button class="copy-btn" onclick="copyPrompt(this)">复制</button>
+以下是我的实验结果：[粘贴关键数据/表格/统计结果]
+研究假设是：[你的假设]
+请帮我：
+1. 判断结果是否支持假设，给出严谨解读
+2. 分析异常数据点的可能原因
+3. 与已有研究对比，讨论一致性和差异
+4. 提炼3-5个值得在Discussion中展开的要点
+注意：请区分统计显著性和实际意义</div>
+</div>
+
+<!-- 场景五 -->
+<div class="card">
+  <h2><span class="emoji">✍️</span> 场景五：论文各章节撰写</h2>
+  <p>最核心的使用场景，逐节攻破</p>
+  <h3>Introduction</h3>
+  <div class="prompt-box">
+    <button class="copy-btn" onclick="copyPrompt(this)">复制</button>
+请为以下研究撰写Introduction（约800词）：
+- 领域：[领域]
+- 研究空白：[你发现的gap]
+- 本研究目的：[目的]
+要求：漏斗结构（从宏观背景→领域现状→研究空白→本研究目标），每段末尾自然过渡，最后一段明确陈述研究贡献</div>
+  <h3>Discussion</h3>
+  <div class="prompt-box">
+    <button class="copy-btn" onclick="copyPrompt(this)">复制</button>
+基于以下结果撰写Discussion（约1000词）：
+- 主要发现：[列出3-5个关键发现]
+- 相关前人研究：[列出关键参考]
+要求：1)先总结核心发现 2)逐一与前人对比讨论 3)提出可能机制 4)诚实讨论局限性 5)未来研究展望</div>
+</div>
+
+<!-- 场景六 -->
+<div class="card">
+  <h2><span class="emoji">🇬🇧</span> 场景六：英文润色与语言升级</h2>
+  <p>告别Chinglish，达到母语水平</p>
+  <div class="prompt-box">
+    <button class="copy-btn" onclick="copyPrompt(this)">复制</button>
+请润色以下学术英文段落：
+[粘贴你的英文段落]
+
+要求：
+1. 修正语法和拼写错误
+2. 提升学术表达的地道性和精准性
+3. 改善句式多样性，避免重复结构
+4. 保持原文含义不变，不过度改写
+5. 用表格列出：原文 → 修改后 → 修改原因
+目标期刊风格：[如Nature/Lancet/偏简洁or偏详细]</div>
+  <div class="tip"><strong>万能升级句式：</strong>把"We found that..."改成"Our findings revealed..."，把"It is important"改成"It is imperative/crucial"</div>
+</div>
+
+<!-- 场景七 -->
+<div class="card">
+  <h2><span class="emoji">📬</span> 场景七：审稿回复 (Response to Reviewers)</h2>
+  <p>最头疼的环节，Claude帮你优雅应对</p>
+  <div class="prompt-box">
+    <button class="copy-btn" onclick="copyPrompt(this)">复制</button>
+以下是审稿人的意见：
+[粘贴reviewer comments]
+
+我的论文主要研究[简述]，请帮我：
+1. 逐条分析审稿人的核心关切
+2. 为每条意见起草回复（含致谢+正面回应+修改说明）
+3. 对于无法完全满足的意见，提供合理的解释策略
+格式：
+Comment 1: [原文]
+Response: We thank the reviewer for... We have revised...
+Changes: [具体修改内容和位置]</div>
+</div>
+
+<!-- 场景八 -->
+<div class="card">
+  <h2><span class="emoji">📝</span> 场景八：Cover Letter撰写</h2>
+  <p>投稿的敲门砖，决定编辑是否送审</p>
+  <div class="prompt-box">
+    <button class="copy-btn" onclick="copyPrompt(this)">复制</button>
+请为以下论文撰写投稿Cover Letter：
+- 标题：[论文标题]
+- 目标期刊：[期刊名]
+- 核心发现：[1-2句话概括]
+- 创新点：[列出2-3个]
+- 与期刊的契合度：[为什么选这个期刊]
+
+要求：
+1. 控制在一页A4纸内（约350词）
+2. 开头点明研究的重要性和紧迫性
+3. 中间突出创新性和关键发现
+4. 结尾强调与期刊scope的匹配度
+5. 语气专业但不卑微，自信但不夸大</div>
+</div>
+
+<!-- 注意事项 -->
+<div class="card">
+  <h2><span class="emoji">⚠️</span> 重要提醒：AI辅助的边界</h2>
+  <div class="tip">
+    <strong>Claude能做的：</strong>
+    <ul>
+      <li>结构优化、语言润色、逻辑梳理</li>
+      <li>方法论建议、统计方法推荐</li>
+      <li>头脑风暴、文献框架梳理</li>
+    </ul>
+  </div>
+  <div class="warning">
+    <strong>Claude不能替代的：</strong>
+    <ul>
+      <li>原创实验数据（AI生成数据 = 学术不端！）</li>
+      <li>文献引用核实（务必人工验证每一条引用）</li>
+      <li>领域专家判断（AI可能缺乏最新领域知识）</li>
+    </ul>
+  </div>
+  <p style="margin-top:12px;font-weight:600;color:#6366f1;">黄金法则：Claude是你的写作助手，不是你的代笔人。所有AI辅助内容务必人工审核、修改、验证后再使用。</p>
+</div>
+
+<!-- 技巧 -->
+<div class="card">
+  <h2><span class="emoji">🚀</span> 高效使用的5个技巧</h2>
+  <div class="divider"></div>
+  <p><strong>1. 给足上下文</strong><br>不要直接说"帮我写Introduction"，而是提供研究背景、数据、目标期刊等详细信息</p>
+  <div class="divider"></div>
+  <p><strong>2. 分步迭代</strong><br>先让Claude出框架 → 审阅修改 → 再逐段扩展，比一次性生成效果好10倍</p>
+  <div class="divider"></div>
+  <p><strong>3. 角色扮演法</strong><br>"请你扮演Nature的资深审稿人，评审以下段落"，这能获得更犀利的反馈</p>
+  <div class="divider"></div>
+  <p><strong>4. 上传原始材料</strong><br>把文献PDF、数据表格、实验记录直接上传，Claude基于真实材料的输出远优于凭空生成</p>
+  <div class="divider"></div>
+  <p><strong>5. 多轮对话深挖</strong><br>不满意就追问："这段逻辑链不够强，请加强因果推理"、"请用更简洁的方式重写第二段"</p>
+</div>
+
+<div class="footer">
+  <p>所有Prompt模板可直接复制使用，记得替换 [方括号] 中的内容为你自己的研究信息</p>
+  <div style="margin-top:16px;">
+    <span class="tag">Claude</span>
+    <span class="tag">AI写论文</span>
+    <span class="tag">科研工具</span>
+    <span class="tag">论文写作</span>
+    <span class="tag">Prompt模板</span>
+    <span class="tag">研究生</span>
+    <span class="tag">学术写作</span>
+  </div>
+</div>
+
+</div>
+
+<script>
+function copyPrompt(btn) {
+  const box = btn.parentElement;
+  const text = box.textContent.replace('复制', '').trim();
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = '已复制 ✓';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = '复制'; btn.classList.remove('copied'); }, 2000);
+  });
+}
+</script>
+</body>
+</html>
